@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert Case Online: Free Case Converter Tool | SEO Text Tools</title>
+<meta name="description" content="Free case converter for sentence, lower, UPPER, Title, Capitalized, alternating and inverse case. Copy or download your text instantly, right in your browser.">
+<link rel="canonical" href="https://danielclarke327-crypto.github.io/case-converter/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Convert Case Online: Free Case Converter Tool">
+<meta property="og:description" content="Convert text to sentence, lower, UPPER, Title, Capitalized, alternating or inverse case in one click. Free and private, runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://danielclarke327-crypto.github.io/case-converter/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Convert Case Online",
+  "url": "https://danielclarke327-crypto.github.io/case-converter/",
+  "description": "Free browser-based case converter that changes text to sentence, lower, UPPER, Title, Capitalized, alternating and inverse case, with copy and download options.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires a modern web browser with JavaScript enabled",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isAccessibleForFree": true
+}
+</script>
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --text: #1d1d1f;
+    --muted: #55555c;
+    --border: #d6d4cc;
+    --accent: #1e5a46;
+    --accent-hover: #164535;
+    --accent-text: #ffffff;
+    --focus: #b35c00;
+    --header-bg: #1e3a32;
+    --header-text: #f5f4f0;
+    --success: #1e5a46;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141513;
+      --surface: #1f201d;
+      --text: #ecebe6;
+      --muted: #b4b2a8;
+      --border: #3a3c37;
+      --accent: #7fbfa6;
+      --accent-hover: #9dd3bb;
+      --accent-text: #10120f;
+      --focus: #f0a95c;
+      --header-bg: #0e1a16;
+      --header-text: #ecebe6;
+      --success: #7fbfa6;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); }
+  a:hover { color: var(--accent-hover); }
+
+  a:focus-visible,
+  button:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 12px;
+    z-index: 100;
+  }
+  .skip-link:focus { left: 12px; top: 12px; }
+
+  /* Header */
+  .site-header {
+    background: var(--header-bg);
+    color: var(--header-text);
+  }
+
+  .site-header .inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--header-text);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+
+  .site-nav a {
+    color: var(--header-text);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+
+  .site-nav a:hover {
+    text-decoration: underline;
+    color: var(--header-text);
+  }
+
+  /* Layout */
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+
+  .tool-heading {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    line-height: 1.2;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .tool-intro {
+    color: var(--muted);
+    margin: 0 0 24px;
+    max-width: 68ch;
+  }
+
+  .tool-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  label.field-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  textarea#main-text {
+    display: block;
+    width: 100%;
+    min-height: 260px;
+    resize: vertical;
+    padding: 14px 16px;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  textarea#main-text::placeholder { color: var(--muted); opacity: 1; }
+
+  .section-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 20px 0 10px;
+  }
+
+  .case-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+
+  .btn-case {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 11px 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: center;
+    min-height: 44px;
+  }
+
+  .btn-case:hover { border-color: var(--accent); color: var(--accent); }
+
+  .btn-case.is-active {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+
+  .utility-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    align-items: center;
+  }
+
+  .btn-utility {
+    background: var(--accent);
+    color: var(--accent-text);
+    border: 1px solid var(--accent);
+    padding: 10px 16px;
+    font-weight: 600;
+    min-height: 44px;
+  }
+
+  .btn-utility:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    font-weight: 600;
+    min-height: 44px;
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .copy-status {
+    font-size: 0.95rem;
+    color: var(--success);
+    font-weight: 600;
+    min-height: 1.4em;
+    margin-left: 4px;
+  }
+
+  .counters {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .counters strong { color: var(--text); font-weight: 600; }
+
+  /* Article */
+  .content-article {
+    max-width: 78ch;
+    margin: 56px 0 0;
+  }
+
+  .content-article h2 {
+    font-size: 1.6rem;
+    line-height: 1.25;
+    margin: 40px 0 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .content-article h3 {
+    font-size: 1.15rem;
+    margin: 26px 0 8px;
+  }
+
+  .content-article p,
+  .content-article li { color: var(--text); }
+
+  .content-article ol,
+  .content-article ul {
+    padding-left: 22px;
+  }
+
+  .content-article code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.92em;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  .example {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.92rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0 16px;
+    overflow-x: auto;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  @media (max-width: 560px) {
+    main { padding: 20px 14px 48px; }
+    .tool-card { padding: 14px; }
+    .utility-row { flex-direction: column; align-items: stretch; }
+    .utility-row .btn-utility,
+    .utility-row .btn-secondary { width: 100%; }
+    .copy-status { margin-left: 0; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn-case, .btn-utility, .btn-secondary { transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#tool">Skip to the converter</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="https://danielclarke327-crypto.github.io/case-converter/">SEO Text Tools</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="https://danielclarke327-crypto.github.io/seo-slug-generator/">Slug Generator</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="tool" aria-labelledby="tool-heading">
+    <h1 class="tool-heading" id="tool-heading">Convert case online</h1>
+    <p class="tool-intro">Paste or type your text, then pick a case format. The change applies to the whole text at once. Copy the result or download it as a .txt file.</p>
+
+    <div class="tool-card">
+      <label class="field-label" for="main-text">Your text</label>
+      <textarea id="main-text" placeholder="Type or paste your content here..." spellcheck="true"></textarea>
+
+      <p class="section-label" id="case-label">Choose a case format</p>
+      <div class="case-buttons" role="group" aria-labelledby="case-label">
+        <button type="button" class="btn-case" data-case="sentence">Sentence case</button>
+        <button type="button" class="btn-case" data-case="lower">lower case</button>
+        <button type="button" class="btn-case" data-case="upper">UPPER CASE</button>
+        <button type="button" class="btn-case" data-case="capitalized">Capitalized Case</button>
+        <button type="button" class="btn-case" data-case="alternating">aLtErNaTiNg cAsE</button>
+        <button type="button" class="btn-case" data-case="title">Title Case</button>
+        <button type="button" class="btn-case" data-case="inverse">InVeRsE CaSe</button>
+      </div>
+
+      <div class="utility-row">
+        <button type="button" class="btn-utility" id="copy-btn">Copy to Clipboard</button>
+        <button type="button" class="btn-secondary" id="download-btn">Download .TXT</button>
+        <button type="button" class="btn-secondary" id="clear-btn">Clear</button>
+        <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="counters" aria-live="polite">
+        <span>Character Count: <strong id="char-count">0</strong></span>
+        <span>Word Count: <strong id="word-count">0</strong></span>
+        <span>Line Count: <strong id="line-count">0</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <article class="content-article">
+    <h2>How to use the case converter</h2>
+    <p>This tool changes the capitalization of any text you enter. It runs entirely in your browser, so the text you type is never uploaded or stored. To use it, paste or type into the box above, click the case format you want, and the textarea updates immediately. You can apply formats one after another. For example, you can convert text to lower case first and then to Title Case.</p>
+    <p>Below the converter, the counters show the number of characters, words, and lines in the current text. They update on every keystroke and after every conversion.</p>
+
+    <h2>The seven case formats explained</h2>
+
+    <h3>Sentence case</h3>
+    <p>Sentence case capitalizes the first letter of each sentence and lowercases the rest. A sentence ends with a full stop, an exclamation mark, or a question mark. Proper nouns are not detected, so names such as "London" will also be lowercased, and you may need to correct them by hand.</p>
+    <div class="example">Before: THE QUICK BROWN FOX. DOES IT JUMP? YES!<br>After: The quick brown fox. Does it jump? Yes!</div>
+
+    <h3>lower case</h3>
+    <p>Lower case converts every letter to its lowercase form. It is useful for normalizing text that was typed with Caps Lock on, or for preparing data that must match in a case-sensitive comparison.</p>
+    <div class="example">Before: Hello World, Welcome Back<br>After: hello world, welcome back</div>
+
+    <h3>UPPER CASE</h3>
+    <p>UPPER CASE converts every letter to capitals. Use it for headings that need emphasis, labels, or short codes. Long passages in upper case are harder to read, so keep it for short text.</p>
+    <div class="example">Before: Summer sale ends Friday<br>After: SUMMER SALE ENDS FRIDAY</div>
+
+    <h3>Capitalized Case</h3>
+    <p>Capitalized Case makes the first letter of every word uppercase and leaves the other letters as they are. It is simpler than Title Case and does not skip small words, so "and" and "of" are capitalized too.</p>
+    <div class="example">Before: the lord of the rings and its characters<br>After: The Lord Of The Rings And Its Characters</div>
+
+    <h3>aLtErNaTiNg cAsE</h3>
+    <p>Alternating case switches between lower and upper case for each letter, starting with lower case. Spaces, numbers, and punctuation are skipped, so the pattern only counts letters. It is often used for playful or mocking text online.</p>
+    <div class="example">Before: alternating case<br>After: aLtErNaTiNg cAsE</div>
+
+    <h3>Title Case</h3>
+    <p>Title Case follows common editorial rules for headlines. The first and last words are always capitalized. Major words are capitalized. Minor words such as <code>a</code>, <code>an</code>, <code>the</code>, <code>and</code>, <code>but</code>, <code>or</code>, <code>for</code>, <code>nor</code>, <code>on</code>, <code>at</code>, <code>to</code>, <code>from</code>, <code>by</code>, <code>in</code>, <code>of</code>, <code>with</code>, and <code>as</code> stay lowercase unless they open or close the title. Use it for article titles, book titles, and page headings.</p>
+    <div class="example">Before: a guide to the best tools for writing<br>After: A Guide to the Best Tools for Writing</div>
+
+    <h3>InVeRsE CaSe</h3>
+    <p>Inverse case flips every letter. Uppercase letters become lowercase, and lowercase letters become uppercase. Applying it twice returns the original text. It is mainly used for text effects or to recover text typed with Caps Lock accidentally turned on.</p>
+    <div class="example">Before: Caps Lock Was On<br>After: cAPS lOCK wAS oN</div>
+
+    <h2>Frequently asked questions</h2>
+
+    <h3>Is my text stored or sent to a server?</h3>
+    <p>No. All conversions happen in your browser using JavaScript. The text is not sent anywhere and is not saved after you close or reload the page. Your browser may keep its own history, so clear it if you are working on sensitive material on a shared computer.</p>
+
+    <h3>Why does Sentence case make proper nouns lowercase?</h3>
+    <p>Sentence case works on punctuation and position, not on meaning. It has no dictionary of names or places, so every letter after a sentence break is treated the same way. After converting, scan the text and capitalize any names or acronyms that need it. Title Case has the same limit for words that are not in its list of minor words.</p>
+
+    <h3>Which case should I use for blog titles and SEO?</h3>
+    <p>Most search engines treat capitalization as cosmetic and match keywords regardless of case. For readability, Title Case works well for headings and page titles, and Sentence case is common for body text and many modern blog post headlines. Choose one style and use it consistently across your site so the headings look cohesive.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p>SEO Text Tools. Free, private, browser-based utilities. <a href="https://danielclarke327-crypto.github.io/seo-slug-generator/">Try the Slug Generator</a></p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var textarea = document.getElementById('main-text');
+  var caseButtons = document.querySelectorAll('.btn-case');
+  var copyBtn = document.getElementById('copy-btn');
+  var downloadBtn = document.getElementById('download-btn');
+  var clearBtn = document.getElementById('clear-btn');
+  var copyStatus = document.getElementById('copy-status');
+  var charCount = document.getElementById('char-count');
+  var wordCount = document.getElementById('word-count');
+  var lineCount = document.getElementById('line-count');
+
+  var MINOR_WORDS = [
+    'a', 'an', 'the', 'and', 'but', 'or', 'for', 'nor',
+    'on', 'at', 'to', 'from', 'by', 'in', 'of', 'with', 'as'
+  ];
+  var MINOR_SET = {};
+  MINOR_WORDS.forEach(function (w) { MINOR_SET[w] = true; });
+
+  var statusTimer = null;
+
+  function capitalizeFirstLetter(str) {
+    return str.replace(/[a-zA-Z]/, function (c) { return c.toUpperCase(); });
+  }
+
+  function toSentenceCase(text) {
+    var lower = text.toLowerCase();
+    // Capitalize at the start of the text, at the start of each line,
+    // and after sentence-ending punctuation followed by whitespace.
+    return lower.replace(/(^|[.!?]\s+)([a-z])/gm, function (match, prefix, letter) {
+      return prefix + letter.toUpperCase();
+    });
+  }
+
+  function toLowerCase(text) {
+    return text.toLowerCase();
+  }
+
+  function toUpperCase(text) {
+    return text.toUpperCase();
+  }
+
+  function toCapitalizedCase(text) {
+    return text.replace(/(^|\s)(\S)/g, function (match, space, ch) {
+      return space + ch.toUpperCase();
+    });
+  }
+
+  function toAlternatingCase(text) {
+    var index = 0;
+    var out = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      var lower = ch.toLowerCase();
+      var upper = ch.toUpperCase();
+      if (lower !== upper) {
+        out += (index % 2 === 0) ? lower : upper;
+        index++;
+      } else {
+        out += ch;
+      }
+    }
+    return out;
+  }
+
+  function toTitleCase(text) {
+    var parts = text.split(/(\s+)/);
+    var wordTokens = [];
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i] && !/^\s+$/.test(parts[i])) wordTokens.push(i);
+    }
+    var total = wordTokens.length;
+    var position = 0;
+    var afterColon = false;
+
+    for (var j = 0; j < parts.length; j++) {
+      var token = parts[j];
+      if (!token || /^\s+$/.test(token)) continue;
+
+      var core = token.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '').toLowerCase();
+      var isFirst = position === 0;
+      var isLast = position === total - 1;
+      var forceCap = isFirst || isLast || afterColon;
+
+      var result;
+      if (!forceCap && MINOR_SET[core]) {
+        result = token.toLowerCase();
+      } else {
+        result = capitalizeFirstLetter(token.toLowerCase());
+      }
+
+      parts[j] = result;
+      afterColon = /[:]$/.test(token);
+      position++;
+    }
+    return parts.join('');
+  }
+
+  function toInverseCase(text) {
+    var out = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      var lower = ch.toLowerCase();
+      var upper = ch.toUpperCase();
+      if (ch === lower && ch !== upper) {
+        out += upper;
+      } else if (ch === upper && ch !== lower) {
+        out += lower;
+      } else {
+        out += ch;
+      }
+    }
+    return out;
+  }
+
+  var transforms = {
+    sentence: toSentenceCase,
+    lower: toLowerCase,
+    upper: toUpperCase,
+    capitalized: toCapitalizedCase,
+    alternating: toAlternatingCase,
+    title: toTitleCase,
+    inverse: toInverseCase
+  };
+
+  function updateCounters() {
+    var value = textarea.value;
+    var trimmed = value.trim();
+    charCount.textContent = value.length.toLocaleString();
+    wordCount.textContent = trimmed ? trimmed.split(/\s+/).length.toLocaleString() : '0';
+    lineCount.textContent = value === '' ? '0' : value.split(/\r\n|\r|\n/).length.toLocaleString();
+  }
+
+  function flashStatus(message) {
+    copyStatus.textContent = message;
+    if (statusTimer) clearTimeout(statusTimer);
+    statusTimer = setTimeout(function () {
+      copyStatus.textContent = '';
+    }, 2000);
+  }
+
+  function applyCase(key, button) {
+    if (!textarea.value) {
+      textarea.focus();
+      flashStatus('Enter some text first');
+      return;
+    }
+    textarea.value = transforms[key](textarea.value);
+    caseButtons.forEach(function (b) {
+      b.classList.toggle('is-active', b === button);
+    });
+    updateCounters();
+    textarea.focus();
+  }
+
+  caseButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      applyCase(button.getAttribute('data-case'), button);
+    });
+  });
+
+  textarea.addEventListener('input', function () {
+    caseButtons.forEach(function (b) { b.classList.remove('is-active'); });
+    updateCounters();
+  });
+
+  function fallbackCopy(text) {
+    var helper = document.createElement('textarea');
+    helper.value = text;
+    helper.setAttribute('readonly', '');
+    helper.style.position = 'fixed';
+    helper.style.opacity = '0';
+    document.body.appendChild(helper);
+    helper.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(helper);
+    return ok;
+  }
+
+  copyBtn.addEventListener('click', function () {
+    var text = textarea.value;
+    if (!text) {
+      flashStatus('Nothing to copy');
+      return;
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        flashStatus('Copied!');
+      }).catch(function () {
+        flashStatus(fallbackCopy(text) ? 'Copied!' : 'Copy failed');
+      });
+    } else {
+      flashStatus(fallbackCopy(text) ? 'Copied!' : 'Copy failed');
+    }
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    var text = textarea.value;
+    if (!text) {
+      flashStatus('Nothing to download');
+      return;
+    }
+    var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = 'converted-text.txt';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 0);
+  });
+
+  clearBtn.addEventListener('click', function () {
+    textarea.value = '';
+    caseButtons.forEach(function (b) { b.classList.remove('is-active'); });
+    updateCounters();
+    if (statusTimer) clearTimeout(statusTimer);
+    copyStatus.textContent = '';
+    textarea.focus();
+  });
+
+  updateCounters();
+})();
+</script>
+</body>
+</html>
